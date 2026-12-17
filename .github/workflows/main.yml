@@ -1,0 +1,19 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build Release EXE
+        run: cargo build --release
+      - name: Upload win_dock.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: win_dock-windows
+          path: target/release/win_dock.exe
